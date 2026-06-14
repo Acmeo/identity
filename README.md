@@ -10,6 +10,39 @@ Session validity is an attributive predicate of the coordinated whole
 the session is active AND the customer is `ACTIVE`. A live session of a
 suspended customer does not resolve.
 
+## About this reference
+
+This repository is part of a reference implementation accompanying a
+six-article series on distributed systems architecture by Alberto Casado
+Martin. The series argues that most distributed systems are *attributive
+totalities* — their parts only acquire meaning in relation to the whole — and
+that the canonical microservices reparto routinely confuses them with
+*distributive totalities* (sets of independent peers). The full list of
+articles is at the bottom of this README; read at least the first and the
+fourth before modifying the architecture of any repository in the reference.
+
+### Where this repo sits in that frame
+
+`identity` is its **own attributive totality** when analyzed on its own terms:
+customers, sessions, the cross-entity invariant that defines a "valid
+session". In a real organization it often serves more applications than this
+one e-commerce, with its own life cycle and its own consumers. From the cut
+of the e-commerce as a whole, it is a **formal part** of the e-commerce —
+constitutive of identity, not a third-party component we determine from
+outside.
+
+That dual reading is why identity lives in **its own repository, with its own
+database, with a real domain model and real tests** — and not as a module
+inside Sales. Sales validates session tokens against identity over HTTP;
+identity has no business knowing what an order is. The contract between them
+is a real boundary, and the discipline that lives at real boundaries —
+versioned schemas, additive evolution — applies here.
+
+The asymmetry between identity (real, own totality) and the two fakes in this
+reference (`fake-payment-gateway`, `fake-shipping-carrier`, modelled as
+deliberate stubs because they are *material* parts — third parties — from our
+cut) is itself part of the argument the series makes.
+
 ## HTTP contract
 
 ```
@@ -58,3 +91,15 @@ uv run ruff check .
 uv run mypy src
 uv run pytest
 ```
+
+## Article series
+
+URLs will be filled in once each article is published; placeholders below are
+search-and-replaceable.
+
+1. [The Illusion of Microservices Independence](TODO-article-1-url)
+2. [Is Going Back to Monoliths Really the Solution?](TODO-article-2-url)
+3. [The Forgotten Transition: From Analysis to Design, in a Field That Stopped Asking](TODO-article-3-url)
+4. [The Illusion of Method: How Domain-Driven Design Hides the Question It Claims to Answer](TODO-article-4-url)
+5. [Place Order: Anatomy of a Bad Cut](TODO-article-5-url)
+6. [Place Order: A Cut That Holds](TODO-article-6-url)
